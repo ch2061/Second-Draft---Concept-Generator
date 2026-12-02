@@ -1,0 +1,1586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept Lab | V.02</title>
+
+<style>
+
+:root {
+    --background: #f4f2ec;
+    --paper: #ffffff;
+    --green: #344b40;
+    --text: #293a32;
+    --muted: #758077;
+    --border: #d5d9d0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font: 14px/1.6 Arial, sans-serif;
+}
+
+header {
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 16px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.small {
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    min-height: 90vh;
+}
+
+aside {
+    padding: 26px;
+    border-right: 1px solid var(--border);
+    background: #eaece4;
+}
+
+main {
+    padding: 35px;
+    max-width: 1500px;
+    width: 100%;
+}
+
+h1 {
+    font: normal clamp(35px, 5vw, 62px)/1.1 Georgia, serif;
+    margin: 10px 0 15px;
+}
+
+h2 {
+    font: normal 27px Georgia, serif;
+    margin: 10px 0 20px;
+}
+
+h3 {
+    font: normal 23px Georgia, serif;
+    margin: 8px 0;
+}
+
+p {
+    color: #647168;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 12px;
+    margin: 18px 0 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #fafaf7;
+    color: var(--text);
+    font: inherit;
+}
+
+textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: white;
+    padding: 11px 16px;
+    border-radius: 4px;
+    transition: background .2s;
+}
+
+button:hover {
+    background: #496657;
+}
+
+button.secondary {
+    background: transparent;
+    color: var(--green);
+}
+
+button.secondary:hover {
+    background: #dce2d8;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #b19a70;
+    outline-offset: 3px;
+}
+
+.full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 25px 0;
+}
+
+.upload {
+    display: block;
+    padding: 20px;
+    border: 1px dashed #849487;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 4px;
+    background: #f7f7f2;
+}
+
+.upload input {
+    display: none;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.preview {
+    position: relative;
+    min-width: 0;
+}
+
+.preview img {
+    width: 100%;
+    height: 100px;
+    object-fit: contain;
+    background: white;
+    border-radius: 3px;
+}
+
+.preview button {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    padding: 2px 8px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.toolbar select {
+    width: auto;
+    flex: 1;
+    min-width: 160px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.visual {
+    background: #e9e7de;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+.visual svg,
+.visual img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.card-content {
+    padding: 20px;
+    flex: 1;
+}
+
+.card-content p {
+    margin: 10px 0;
+}
+
+.experiment {
+    background: #eef0e9;
+    padding: 13px;
+    margin-top: 16px;
+    font-size: 13px;
+}
+
+.card-actions {
+    padding: 0 20px 20px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.tag {
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 5px 11px;
+    font-size: 11px;
+    background: #f8f8f4;
+}
+
+.empty {
+    padding: 60px 25px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    grid-column: 1 / -1;
+}
+
+.saved-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+footer {
+    margin-top: 45px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+@media (min-width: 1400px) {
+    .board {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    main {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 500px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">CONCEPT / LAB</div>
+    <span class="small">Prototype V.02</span>
+</header>
+
+<div class="workspace">
+
+<aside>
+
+    <span class="small">01 / Your inputs</span>
+    <h2>Project workspace</h2>
+
+    <label for="project">Project name</label>
+    <input id="project" placeholder="Untitled project">
+
+    <label for="research">Research & initial thoughts</label>
+    <textarea id="research"
+        placeholder="Enter your research findings, observations, challenges or initial ideas."></textarea>
+
+    <label for="keywords">Keywords and themes</label>
+    <input id="keywords"
+        placeholder="Connection, movement, identity...">
+
+    <div class="divider"></div>
+
+    <span class="small">Visual research</span>
+
+    <p>
+        Add your mood boards, inspiration images,
+        sketches or material studies.
+    </p>
+
+    <label class="upload" for="images">
+        + Add visual references
+        <input id="images" type="file"
+            accept="image/*" multiple>
+    </label>
+
+    <div class="preview-grid" id="previews"></div>
+
+    <p style="font-size:11px">
+        Images are used as visual references.
+        This prototype does not analyse their contents.
+    </p>
+
+    <div class="divider"></div>
+
+    <span class="small">02 / Exploration settings</span>
+
+    <label for="focus">What would you like to explore?</label>
+
+    <select id="focus">
+        <option value="all">Open exploration</option>
+        <option value="connection">Connection & separation</option>
+        <option value="layering">Layering & thresholds</option>
+        <option value="movement">Movement & flow</option>
+        <option value="fragmentation">Fragmentation</option>
+        <option value="contrast">Contrast & balance</option>
+        <option value="repetition">Repetition & rhythm</option>
+        <option value="hierarchy">Hierarchy & scale</option>
+        <option value="void">Solid & void</option>
+    </select>
+
+    <label for="method">Experimentation method</label>
+
+    <select id="method">
+        <option value="mixed">Mixed methods</option>
+        <option value="sketch">Sketching</option>
+        <option value="model">Physical modelling</option>
+        <option value="collage">Collage</option>
+        <option value="material">Material experimentation</option>
+    </select>
+
+    <button id="generate" class="full">
+        Generate inspiration →
+    </button>
+
+    <button id="example" class="secondary full">
+        Load example project
+    </button>
+
+</aside>
+
+<main>
+
+    <span class="small">03 / Creative exploration</span>
+
+    <h1>Find your<br>starting point.</h1>
+
+    <p>
+        Explore visual relationships, unexpected associations
+        and creative experiments. Interpret the outputs in
+        your own way and develop your own conceptual direction.
+    </p>
+
+    <div class="tags" id="themeTags"></div>
+
+    <div class="toolbar">
+
+        <select id="palette" aria-label="Visual colour palette">
+            <option value="natural">Natural palette</option>
+            <option value="mono">Monochrome</option>
+            <option value="earth">Earth tones</option>
+            <option value="blue">Cool tones</option>
+        </select>
+
+        <button id="regenerate" class="secondary">
+            ↻ Generate more
+        </button>
+
+    </div>
+
+    <div id="board" class="board">
+
+        <div class="empty">
+            <h3>Every concept starts somewhere.</h3>
+            Add your research or visual references,
+            then generate your first inspiration board.
+        </div>
+
+    </div>
+
+    <div class="saved-heading">
+
+        <div>
+            <span class="small">04 / Your collection</span>
+            <h2>Saved inspiration</h2>
+        </div>
+
+        <button id="export" class="secondary">
+            Export inspiration board ↓
+        </button>
+
+    </div>
+
+    <div id="savedBoard" class="board">
+
+        <div class="empty">
+            Save anything that interests you.
+            Build your own collection of creative starting points.
+        </div>
+
+    </div>
+
+    <label for="reflection">
+        Your interpretation & next steps
+    </label>
+
+    <textarea id="reflection"
+        placeholder="What interests you? What connections have you made? What would you like to experiment with next?"></textarea>
+
+    <footer>
+        Concept Lab — Experimental Prototype V.02.
+        Procedural visual generation and rule-based prompts.
+        No external AI processing.
+        Inputs and saved items are held in this page session.
+        Export your collection before closing the page.
+    </footer>
+
+</main>
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let uploadedImages = [];
+let saved = [];
+let current = [];
+let nextId = 0;
+let previousPrinciples = [];
+
+// RANDOM GENERATION
+
+const random = (min, max) =>
+    Math.random() * (max - min) + min;
+
+const pick = array =>
+    array[Math.floor(Math.random() * array.length)];
+
+function shuffle(array) {
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+    }
+
+    return result;
+}
+
+// VISUAL PALETTES
+
+const palettes = {
+    natural: [
+        "#e9e7dc",
+        "#344b40",
+        "#829687",
+        "#b8aa8c",
+        "#c8cec0"
+    ],
+
+    mono: [
+        "#f0f0ec",
+        "#252525",
+        "#777777",
+        "#aaaaaa",
+        "#d5d5d5"
+    ],
+
+    earth: [
+        "#eee5d8",
+        "#654b3d",
+        "#a9795b",
+        "#c3a784",
+        "#d6c5af"
+    ],
+
+    blue: [
+        "#e5e9ed",
+        "#354b61",
+        "#7794aa",
+        "#a5bbc5",
+        "#c7d5da"
+    ]
+};
+
+// RESEARCH THEME RECOGNITION
+
+const themeDictionary = {
+
+    "Connection":
+        /community|connect|belong|social|exchange/i,
+
+    "Isolation":
+        /isolat|lonel|separat|remote/i,
+
+    "Movement":
+        /movement|circulation|journey|flow|route/i,
+
+    "Wellbeing":
+        /wellbeing|well-being|health|calm|stress/i,
+
+    "Identity":
+        /identity|culture|heritage|character/i,
+
+    "Accessibility":
+        /access|inclusive|barrier|mobility/i,
+
+    "Independence":
+        /independen|autonomy|privacy|choice/i,
+
+    "Nature":
+        /nature|landscape|organic|biophil/i,
+
+    "Learning":
+        /learn|education|skill|opportunit/i,
+
+    "Adaptability":
+        /flexib|adapt|change|multi-purpose/i,
+
+    "Safety":
+        /safe|secure|protect/i,
+
+    "Contrast":
+        /contrast|rural|urban|different|inequal/i,
+
+    "Sensory experience":
+        /sensory|texture|light|sound|acoustic/i
+};
+
+function getThemes() {
+
+    const themes = [];
+
+    const text =
+        $('research').value + " " + $('keywords').value;
+
+    Object.entries(themeDictionary).forEach(
+        ([name, pattern]) => {
+            if (pattern.test(text)) {
+                themes.push(name);
+            }
+        }
+    );
+
+    $('keywords').value
+        .split(/[,;\n]+/)
+        .map(t => t.trim())
+        .filter(Boolean)
+        .forEach(t => themes.push(t));
+
+    const unique = themes.filter(
+        (t, i, arr) =>
+            arr.findIndex(
+                x => x.toLowerCase() === t.toLowerCase()
+            ) === i
+    );
+
+    return unique.length
+        ? unique
+        : ["Relationship", "Transformation", "Experience"];
+}
+
+function renderThemes(themes) {
+
+    $('themeTags').replaceChildren();
+
+    themes.forEach(theme => {
+
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = theme;
+
+        $('themeTags').append(tag);
+    });
+}
+
+// IMAGE UPLOAD
+
+$('images').onchange = async event => {
+
+    const files = Array.from(event.target.files);
+
+    for (const file of files) {
+
+        if (!file.type.startsWith('image/')) continue;
+
+        if (file.size > 10000000) {
+            alert(file.name + " exceeds the 10 MB limit.");
+            continue;
+        }
+
+        if (uploadedImages.length >= 12) {
+            alert("You can add up to 12 visual references.");
+            break;
+        }
+
+        try {
+            const data = await new Promise((resolve, reject) => {
+
+                const reader = new FileReader();
+
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+
+                reader.readAsDataURL(file);
+            });
+
+            uploadedImages.push({
+                name: file.name,
+                data: data
+            });
+
+        } catch {
+            alert("Could not read " + file.name);
+        }
+    }
+
+    event.target.value = "";
+    renderPreviews();
+};
+
+function renderPreviews() {
+
+    $('previews').replaceChildren();
+
+    uploadedImages.forEach((item, index) => {
+
+        const div = document.createElement('div');
+        div.className = 'preview';
+
+        const img = document.createElement('img');
+        img.src = item.data;
+        img.alt = item.name;
+
+        const button = document.createElement('button');
+        button.textContent = "×";
+        button.setAttribute('aria-label', 'Remove ' + item.name);
+
+        button.onclick = () => {
+            uploadedImages.splice(index, 1);
+            renderPreviews();
+        };
+
+        div.append(img, button);
+        $('previews').append(div);
+    });
+}
+
+// CONCEPTUAL PRINCIPLES
+
+const principles = {
+
+    connection: {
+        title: "Connection & separation",
+        association: "Islands, bridges and interconnected networks",
+        question:
+            "What happens when independent elements become connected without losing their individuality?",
+        sketch:
+            "Draw two separate compositions. Connect them in three different ways.",
+        model:
+            "Build two independent card structures. Experiment with different connecting elements.",
+        collage:
+            "Combine two contrasting images using a third element as a visual bridge.",
+        material:
+            "Join two different materials using three alternative methods."
+    },
+
+    layering: {
+        title: "Layering & thresholds",
+        association: "Geological strata, translucent surfaces and overlapping boundaries",
+        question:
+            "Could meaning emerge through gradual transitions rather than fixed boundaries?",
+        sketch:
+            "Draw a sequence that gradually changes from open to enclosed.",
+        model:
+            "Layer tracing paper, card and transparent materials. Change their spacing and overlap.",
+        collage:
+            "Overlay fragments of imagery, revealing and concealing different areas.",
+        material:
+            "Explore transparency, opacity and overlapping textures."
+    },
+
+    movement: {
+        title: "Movement & flow",
+        association: "River systems, wind patterns and human journeys",
+        question:
+            "What if movement became the organising principle of the concept?",
+        sketch:
+            "Draw continuous lines representing different journeys. Develop the spaces between them.",
+        model:
+            "Bend strips of paper or wire to represent contrasting movement patterns.",
+        collage:
+            "Arrange image fragments along a continuous visual journey.",
+        material:
+            "Explore materials that bend, twist or respond to directional forces."
+    },
+
+    fragmentation: {
+        title: "Fragmentation",
+        association: "Broken surfaces, geological fractures and scattered objects",
+        question:
+            "What new relationships appear when a familiar whole is broken apart?",
+        sketch:
+            "Divide a simple composition into fragments. Rearrange them without recreating the original.",
+        model:
+            "Cut a card model into pieces and rebuild it using a different organisational logic.",
+        collage:
+            "Cut up an existing image and reconstruct it into an unfamiliar composition.",
+        material:
+            "Break, cut or fold a material and explore its resulting edges."
+    },
+
+    contrast: {
+        title: "Contrast & balance",
+        association: "Light and shadow, density and openness, organic and geometric forms",
+        question:
+            "Could two opposing qualities strengthen one another rather than compete?",
+        sketch:
+            "Create compositions exploring dense versus open and rigid versus organic.",
+        model:
+            "Build two contrasting forms and experiment with the relationship between them.",
+        collage:
+            "Combine images with opposing textures, scales or visual qualities.",
+        material:
+            "Place contrasting materials together and investigate their shared boundary."
+    },
+
+    repetition: {
+        title: "Repetition & rhythm",
+        association: "Natural growth patterns, music and modular structures",
+        question:
+            "How does a repeated element change when its spacing, scale or orientation varies?",
+        sketch:
+            "Repeat one shape while changing only one variable at a time.",
+        model:
+            "Make ten identical components and arrange them into different spatial rhythms.",
+        collage:
+            "Repeat a single image fragment with changes in scale and rotation.",
+        material:
+            "Create a repeated fold, cut or texture and gradually vary its pattern."
+    },
+
+    hierarchy: {
+        title: "Hierarchy & scale",
+        association: "Cell structures, settlements and branching systems",
+        question:
+            "How could a collection of elements establish importance without relying on symmetry?",
+        sketch:
+            "Draw one composition at three scales. Identify what becomes dominant.",
+        model:
+            "Build a family of related forms at different sizes and rearrange their relationships.",
+        collage:
+            "Enlarge one small image fragment until it becomes the dominant element.",
+        material:
+            "Explore how changes in thickness or density establish visual importance."
+    },
+
+    void: {
+        title: "Solid & void",
+        association: "Erosion, cavities, negative space and carved landscapes",
+        question:
+            "What if the absence of material became more important than the material itself?",
+        sketch:
+            "Draw only the spaces between objects, rather than the objects themselves.",
+        model:
+            "Remove sections from a solid paper or foam composition. Explore the resulting voids.",
+        collage:
+            "Cut openings into overlapping images to reveal unexpected relationships.",
+        material:
+            "Investigate perforation, carving and subtraction using safe model-making materials."
+    }
+};
+
+// PROCEDURAL SVG VISUAL GENERATOR
+
+function createVisual(type) {
+
+    const c = palettes[$('palette').value];
+    let shapes = "";
+
+    const rect = (x, y, w, h, fill, extra = "") =>
+        `<rect x="${x}" y="${y}" width="${w}"
+        height="${h}" fill="${fill}" ${extra}/>`;
+
+    const circle = (x, y, r, fill, extra = "") =>
+        `<circle cx="${x}" cy="${y}" r="${r}"
+        fill="${fill}" ${extra}/>`;
+
+    const line = (x1, y1, x2, y2, colour, extra = "") =>
+        `<line x1="${x1}" y1="${y1}" x2="${x2}"
+        y2="${y2}" stroke="${colour}" ${extra}/>`;
+
+    if (type === "connection") {
+
+        const points = Array.from(
+            {length: 7},
+            () => ({
+                x: random(65, 535),
+                y: random(65, 385),
+                r: random(18, 48)
+            })
+        );
+
+        points.forEach((p, i) => {
+
+            if (i > 0) {
+                const q = points[i - 1];
+
+                shapes += line(
+                    p.x, p.y, q.x, q.y, c[1],
+                    'stroke-width="2" stroke-dasharray="7 5"'
+                );
+            }
+        });
+
+        points.forEach(p => {
+            shapes += circle(
+                p.x, p.y, p.r, pick(c.slice(1)),
+                'fill-opacity=".8"'
+            );
+        });
+    }
+
+    if (type === "layering") {
+
+        for (let i = 0; i < 8; i++) {
+
+            const x = 80 + i * 35;
+            const y = random(60, 135);
+
+            shapes += rect(
+                x, y, 180, 220,
+                pick(c.slice(1)),
+                `fill-opacity=".48"
+                stroke="${c[1]}"
+                stroke-width=".8"
+                transform="rotate(${random(-20, 20)}
+                ${x + 90} ${y + 110})"`
+            );
+        }
+    }
+
+    if (type === "movement") {
+
+        for (let i = 0; i < 10; i++) {
+
+            const y = 40 + i * 38;
+
+            shapes += `
+                <path d="M -30 ${y}
+                C 140 ${y + random(-160, 160)},
+                380 ${y + random(-180, 180)},
+                630 ${y + random(-40, 40)}"
+                fill="none"
+                stroke="${pick(c.slice(1))}"
+                stroke-width="${random(3, 17)}"
+                stroke-opacity=".75"/>
+            `;
+        }
+    }
+
+    if (type === "fragmentation") {
+
+        for (let i = 0; i < 15; i++) {
+
+            const x = random(55, 540);
+            const y = random(55, 390);
+            const r = random(20, 65);
+
+            shapes += `
+                <polygon points="
+                ${x},${y-r}
+                ${x+r},${y+random(-20,20)}
+                ${x+random(-20,20)},${y+r}
+                ${x-r},${y+random(-20,20)}"
+                fill="${pick(c.slice(1))}"
+                fill-opacity=".8"
+                stroke="${c[0]}"
+                stroke-width="2"
+                transform="rotate(${random(0,180)} ${x} ${y})"/>
+            `;
+        }
+    }
+
+    if (type === "contrast") {
+
+        for (let i = 0; i < 12; i++) {
+
+            shapes += rect(
+                random(30, 260),
+                random(40, 340),
+                random(15, 70),
+                random(25, 95),
+                c[1],
+                'fill-opacity=".8"'
+            );
+        }
+
+        for (let i = 0; i < 5; i++) {
+
+            shapes += circle(
+                random(340, 510),
+                random(75, 370),
+                random(25, 65),
+                pick(c.slice(2)),
+                'fill-opacity=".7"'
+            );
+        }
+    }
+
+    if (type === "repetition") {
+
+        const angle = random(-30, 30);
+
+        for (let row = 0; row < 5; row++) {
+
+            for (let col = 0; col < 7; col++) {
+
+                const x = 65 + col * 78;
+                const y = 65 + row * 78;
+                const size = 15 + col * 4;
+
+                shapes += rect(
+                    x-size/2,
+                    y-size/2,
+                    size,
+                    size,
+                    pick(c.slice(1)),
+                    `transform="rotate(
+                    ${angle + row*12} ${x} ${y})"`
+                );
+            }
+        }
+    }
+
+    if (type === "hierarchy") {
+
+        shapes += circle(
+            300, 225, random(75, 110), c[1]
+        );
+
+        for (let i = 0; i < 15; i++) {
+
+            const a = i / 15 * Math.PI * 2;
+            const distance = random(125, 180);
+
+            shapes += circle(
+                300 + Math.cos(a) * distance,
+                225 + Math.sin(a) * distance,
+                random(9, 32),
+                pick(c.slice(2))
+            );
+        }
+    }
+
+    if (type === "void") {
+
+        shapes += rect(65, 55, 470, 340, c[1]);
+
+        for (let i = 0; i < 8; i++) {
+
+            shapes += circle(
+                random(115, 485),
+                random(100, 350),
+                random(22, 75),
+                c[0]
+            );
+        }
+
+        shapes += rect(
+            random(180, 350), 55, random(20, 65),
+            340, c[0]
+        );
+    }
+
+    return `
+        <svg xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 600 450"
+        role="img"
+        aria-label="${type} abstract composition">
+
+            <rect width="600" height="450"
+                fill="${c[0]}"/>
+
+            ${shapes}
+
+            <rect x="14" y="14" width="572" height="422"
+                fill="none" stroke="${c[1]}"
+                stroke-opacity=".2"/>
+
+        </svg>
+    `;
+}
+
+// CREATE A CREATIVE PROMPT
+
+function createPrompt(type, themes) {
+
+    const principle = principles[type];
+
+    const method = $('method').value === "mixed"
+        ? pick(["sketch", "model", "collage", "material"])
+        : $('method').value;
+
+    const pair = shuffle(themes).slice(0, 2);
+
+    return {
+
+        id: ++nextId,
+
+        type: type,
+
+        title: principle.title,
+
+        category: "Abstract visual stimulus",
+
+        visual: createVisual(type),
+
+        association: principle.association,
+
+        question: principle.question,
+
+        connection:
+            "Explore how this principle could relate to "
+            + pair.join(" and ").toLowerCase() + ".",
+
+        experiment: principle[method],
+
+        method: method
+    };
+}
+
+// USE UPLOADED IMAGES AS CREATIVE REFERENCES
+
+function createReferencePrompt(themes) {
+
+    const image = pick(uploadedImages);
+
+    const type = $('focus').value === "all"
+        ? pick(Object.keys(principles))
+        : $('focus').value;
+
+    const principle = principles[type];
+
+    return {
+
+        id: ++nextId,
+
+        type: type,
+
+        title: "Reinterpret your reference",
+
+        category: "Visual association",
+
+        image: image.data,
+
+        imageName: image.name,
+
+        association: principle.title,
+
+        question:
+            "What happens when you reinterpret this image through the principle of "
+            + principle.title.toLowerCase() + "?",
+
+        connection:
+            "Consider a relationship to "
+            + pick(themes).toLowerCase()
+            + " within your project.",
+
+        experiment:
+            "Trace or isolate three elements from this image. "
+            + "Ignore its original purpose and explore how "
+            + "those elements could form a new composition.",
+
+        method: "visual reinterpretation"
+    };
+}
+
+// RENDER CARDS
+
+function renderCard(item, isSaved = false) {
+
+    const card = document.createElement('article');
+    card.className = 'card';
+
+    const visual = document.createElement('div');
+    visual.className = 'visual';
+
+    if (item.image) {
+
+        const img = document.createElement('img');
+
+        img.src = item.image;
+        img.alt = item.imageName;
+
+        visual.append(img);
+
+    } else {
+
+        visual.innerHTML = item.visual;
+    }
+
+    const content = document.createElement('div');
+    content.className = 'card-content';
+
+    const category = document.createElement('div');
+    category.className = 'small';
+    category.textContent = item.category;
+
+    const title = document.createElement('h3');
+    title.textContent = item.title;
+
+    const association = document.createElement('p');
+    association.textContent =
+        "Association: " + item.association;
+
+    const question = document.createElement('p');
+    question.textContent = item.question;
+
+    const connection = document.createElement('p');
+    connection.textContent = item.connection;
+
+    const experiment = document.createElement('div');
+    experiment.className = 'experiment';
+
+    const experimentLabel = document.createElement('strong');
+    experimentLabel.textContent = "Try this";
+
+    const experimentText = document.createElement('div');
+    experimentText.textContent = item.experiment;
+
+    experiment.append(experimentLabel, experimentText);
+
+    content.append(
+        category, title, association,
+        question, connection, experiment
+    );
+
+    const actions = document.createElement('div');
+    actions.className = 'card-actions';
+
+    const saveButton = document.createElement('button');
+
+    saveButton.className = 'secondary';
+
+    if (isSaved) {
+
+        saveButton.textContent = "Remove";
+
+        saveButton.onclick = () => {
+
+            saved = saved.filter(x => x.id !== item.id);
+
+            renderSaved();
+            renderBoard();
+        };
+
+    } else {
+
+        const alreadySaved =
+            saved.some(x => x.id === item.id);
+
+        saveButton.textContent = alreadySaved
+            ? "✓ Saved"
+            : "+ Save inspiration";
+
+        saveButton.disabled = alreadySaved;
+
+        saveButton.onclick = () => {
+
+            if (!saved.some(x => x.id === item.id)) {
+                saved.push({...item});
+            }
+
+            renderSaved();
+            renderBoard();
+        };
+    }
+
+    actions.append(saveButton);
+
+    if (!isSaved) {
+
+        const variation = document.createElement('button');
+
+        variation.className = 'secondary';
+        variation.textContent = "↻ Variation";
+
+        variation.onclick = () => {
+
+            const index = current.findIndex(
+                x => x.id === item.id
+            );
+
+            if (index === -1) return;
+
+            current[index] = item.image && uploadedImages.length
+                ? createReferencePrompt(getThemes())
+                : createPrompt(item.type, getThemes());
+
+            renderBoard();
+        };
+
+        actions.append(variation);
+    }
+
+    card.append(visual, content, actions);
+
+    return card;
+}
+
+function renderBoard() {
+
+    $('board').replaceChildren();
+
+    current.forEach(item => {
+        $('board').append(renderCard(item));
+    });
+}
+
+function renderSaved() {
+
+    $('savedBoard').replaceChildren();
+
+    if (!saved.length) {
+
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+
+        empty.textContent =
+            "Save anything that interests you.";
+
+        $('savedBoard').append(empty);
+
+        return;
+    }
+
+    saved.forEach(item => {
+        $('savedBoard').append(renderCard(item, true));
+    });
+}
+
+// GENERATE INSPIRATION BOARD
+
+function generateBoard() {
+
+    const themes = getThemes();
+
+    renderThemes(themes);
+
+    const focus = $('focus').value;
+
+    let types;
+
+    if (focus === "all") {
+
+        const all = Object.keys(principles);
+
+        const unused = all.filter(
+            type => !previousPrinciples.includes(type)
+        );
+
+        types = shuffle(unused).slice(0, 4);
+
+        if (types.length < 4) {
+
+            types = types.concat(
+                shuffle(all.filter(t => !types.includes(t)))
+                .slice(0, 4 - types.length)
+            );
+        }
+
+    } else {
+
+        types = [focus, focus, focus, focus];
+    }
+
+    previousPrinciples = [...types];
+
+    current = types.map(
+        type => createPrompt(type, themes)
+    );
+
+    if (uploadedImages.length) {
+
+        current.push(createReferencePrompt(themes));
+        current.push(createReferencePrompt(themes));
+    }
+
+    renderBoard();
+}
+
+$('generate').onclick = () => {
+
+    generateBoard();
+
+    $('board').scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+};
+
+$('regenerate').onclick = generateBoard;
+
+$('palette').onchange = () => {
+
+    current = current.map(item => {
+
+        if (item.image) return item;
+
+        return {
+            ...item,
+            id: ++nextId,
+            visual: createVisual(item.type)
+        };
+    });
+
+    if (current.length) renderBoard();
+};
+
+// EXAMPLE PROJECT
+
+$('example').onclick = () => {
+
+    $('project').value =
+        "Connecting rural and urban youth communities";
+
+    $('research').value =
+        "Young people experience different barriers to "
+        + "opportunities depending on geographical location. "
+        + "The project explores social isolation, belonging, "
+        + "community connection, independence, accessibility "
+        + "and mutual learning between contrasting environments.";
+
+    $('keywords').value =
+        "Connection, isolation, exchange, thresholds";
+
+    $('focus').value = "all";
+
+    generateBoard();
+};
+
+// EXPORT INSPIRATION BOARD
+
+function escapeHTML(text) {
+
+    return String(text).replace(/[&<>"']/g, char => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+
+    }[char]));
+}
+
+$('export').onclick = () => {
+
+    if (!saved.length) {
+
+        alert("Save at least one inspiration card first.");
+        return;
+    }
+
+    const cards = saved.map(item => `
+
+        <article>
+
+            ${item.image
+                ? `<img src="${escapeHTML(item.image)}"
+                   alt="${escapeHTML(item.imageName)}">`
+                : item.visual}
+
+            <div class="content">
+
+                <small>${escapeHTML(item.category)}</small>
+
+                <h2>${escapeHTML(item.title)}</h2>
+
+                <p>${escapeHTML(item.association)}</p>
+
+                <p>${escapeHTML(item.question)}</p>
+
+                <p>${escapeHTML(item.connection)}</p>
+
+                <p><strong>Experiment:</strong>
+                ${escapeHTML(item.experiment)}</p>
+
+            </div>
+
+        </article>
+
+    `).join("");
+
+    const documentHTML = `
+
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1">
+        <title>Concept Lab — Inspiration Board</title>
+
+        <style>
+
+            * { box-sizing: border-box; }
+
+            body {
+                background: #f4f2ec;
+                color: #344b40;
+                font: 14px/1.6 Arial, sans-serif;
+                max-width: 1100px;
+                margin: auto;
+                padding: 30px;
+            }
+
+            h1 {
+                font: 42px Georgia, serif;
+            }
+
+            h2 {
+                font: 25px Georgia, serif;
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns:
+                    repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            article {
+                background: white;
+                border: 1px solid #d5d9d0;
+                break-inside: avoid;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            svg, img {
+                width: 100%;
+                display: block;
+            }
+
+            p {
+                white-space: pre-wrap;
+            }
+
+            @media print {
+                body { background: white; }
+            }
+
+        </style>
+
+        </head>
+
+        <body>
+
+            <small>CONCEPT / LAB — V.02</small>
+
+            <h1>${escapeHTML(
+                $('project').value || "Untitled project"
+            )}</h1>
+
+            <h2>Research</h2>
+
+            <p>${escapeHTML($('research').value)}</p>
+
+            <h2>Selected inspiration</h2>
+
+            <div class="grid">${cards}</div>
+
+            <h2>Designer interpretation & next steps</h2>
+
+            <p>${escapeHTML($('reflection').value)}</p>
+
+            <small>
+                Generated using procedural SVG compositions
+                and rule-based creative prompts.
+            </small>
+
+        </body>
+        </html>
+    `;
+
+    const blob = new Blob(
+        [documentHTML],
+        {type: "text/html"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = "concept-lab-inspiration-board.html";
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+</script>
+
+</body>
+</html>
